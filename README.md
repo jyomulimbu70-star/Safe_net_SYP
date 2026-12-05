@@ -53,16 +53,24 @@ Stretch (decide around week 12):
 - [ ] Fund collection (eSewa / Khalti sandbox only)
 
 ## Run it locally
-```bash
+```Follow these steps to run SafeNet Nepal on your computer.
+
 cd backend
 python -m venv venv
-venv\Scripts\activate          # Windows  (Mac/Linux: source venv/bin/activate)
+venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env          # then edit .env (Mac/Linux: cp .env.example .env)
-python seed.py                  # creates ALL tables, the first admin and sample villages (delete safenet.db first if you used the old version)
-python run.py                   # open http://127.0.0.1:5000
+copy .env.example .env
+
+After creating the .env file, open it and add your own settings and API key.
+
+Then run:
+
+python seed.py
+python run.py
+
+Once the server starts, open http://127.0.0.1:5000 in your browser.
 ```
-Default admin: `admin@safenet.np` / `Admin1234` (change the password after first login).
+Default admin: `admin@safenet.np` / `Admin1234`.
 
 ## Run the tests
 ```bash
