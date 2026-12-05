@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Log in - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main class="wide">
+    <div id="flash"></div>
+    <div class="auth-layout">
+
+      <section class="auth-hero" id="hero" aria-label="Flood photos">
+        <figure class="slide active">
+          <img src="images/rescue-helicopter.jpg" width="860" height="574"
+               alt="Soldiers carrying a stretcher to a rescue helicopter on a helipad">
+        </figure>
+        <figure class="slide">
+          <img src="images/flooded-street.jpg" width="612" height="408"
+               alt="A woman carrying a child through a flooded street while a motorbike passes">
+        </figure>
+        <figure class="slide">
+          <img src="images/border-landslide.jpg" width="500" height="253"
+               alt="Dust and smoke rising over a border building at the foot of a mountain during a disaster">
+        </figure>
+        <div class="hero-caption">
+          <h2>Stay ahead of the flood</h2>
+          <p>Early warnings and relief coordination for Nepali villages.</p>
+          <div class="dots" id="hero-dots"></div>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <h2>Log in</h2>
+        <form id="login-form" novalidate>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+          <label class="checkbox"><input type="checkbox" name="remember"> Remember me</label>
+          <button type="submit" class="btn">Log in</button>
+        </form>
+        <p><a href="forgot-password.html">Forgot password?</a> &middot; <a href="register.html">Create an account</a></p>
+      </section>
+
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/slideshow.js"></script>
+  <script src="js/pages/index.js"></script>
+</body>
+</html>

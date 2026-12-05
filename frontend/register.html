@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Register - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+    <div class="card">
+      <h2>Create an account</h2>
+      <form id="register-form" novalidate>
+        <label for="full_name">Full name</label>
+        <input type="text" id="full_name" name="full_name" autocomplete="name" required>
+        <div class="error" data-error-for="full_name"></div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <div class="error" data-error-for="email"></div>
+        <label for="village_id">Your village</label>
+        <select id="village_id" name="village_id">
+          <option value="0">-- Choose your village --</option>
+        </select>
+        <div class="error" data-error-for="village_id"></div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" required>
+        <div class="error" data-error-for="password"></div>
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" name="confirm" autocomplete="new-password" required>
+        <div class="error" data-error-for="confirm"></div>
+        <button type="submit" class="btn">Register</button>
+      </form>
+      <p>Already have an account? <a href="index.html">Log in</a></p>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/register.js"></script>
+</body>
+</html>
