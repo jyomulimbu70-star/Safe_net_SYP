@@ -38,11 +38,24 @@ def create_app(config_class=Config):
 
     from app.auth.routes import auth_bp
     from app.admin.routes import admin_bp
+    from app.risk.routes import risk_bp
+    from app.reports.routes import reports_bp
+    from app.alerts.routes import alerts_bp, notifications_bp
+    from app.dashboard.routes import dashboard_bp
+    from app.chat.routes import chat_bp
+    from app.campaigns.routes import campaigns_bp
     from app.main import main_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(admin_bp, url_prefix="/api/admin")
-    app.register_blueprint(main_bp)
+    app.register_blueprint(risk_bp, url_prefix="/api/risk")
+    app.register_blueprint(reports_bp, url_prefix="/api/reports")
+    app.register_blueprint(alerts_bp, url_prefix="/api/alerts")
+    app.register_blueprint(notifications_bp, url_prefix="/api/notifications")
+    app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
+    app.register_blueprint(chat_bp, url_prefix="/api/chat")
+    app.register_blueprint(campaigns_bp, url_prefix="/api/campaigns")
+    app.register_blueprint(main_bp)  # keep last: it holds the catch-all that serves frontend/
 
     @app.errorhandler(CSRFError)
     def handle_csrf_error(e):
@@ -58,7 +71,7 @@ def create_app(config_class=Config):
     def add_headers(response):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
-        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         if request.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"  # never cache account data
         return response

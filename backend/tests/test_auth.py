@@ -12,6 +12,7 @@ class TestConfig(Config):
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     WTF_CSRF_ENABLED = False  # CSRF has its own test class below
     SECRET_KEY = "test-secret"
+    OPENWEATHER_API_KEY = ""  # tests must never call the real weather service
 
 
 class CsrfTestConfig(TestConfig):
@@ -299,6 +300,60 @@ class FeatureTableTests(ApiTestCase):
         self.assertEqual(len(admin.chat_messages), 1)
         self.assertEqual(report.assistance[0].status, "planned")
         self.assertEqual(alert.source, "auto")
+
+
+class VillageAdminTests(ApiTestCase):
+    GOOD = {"name": "Dhunche", "district": "Rasuwa", "latitude": "28.1", "longitude": "85.3"}
+
+    def as_admin(self):
+        self.login("admin@safenet.np", "Admin1234")
+
+    def test_reporter_cannot_manage_villages(self):
+        self.register()
+        self.login("ram@example.com", "Secret123")
+        self.assertEqual(self.client.get("/api/admin/villages").status_code, 403)
+        self.assertEqual(self.client.post("/api/admin/villages", json=self.GOOD).status_code, 403)
+
+    def test_add_edit_delete_village(self):
+        self.as_admin()
+        r = self.client.post("/api/admin/villages", json=self.GOOD)
+        self.assertEqual(r.status_code, 201)
+        vid = r.get_json()["village"]["id"]
+        self.assertEqual(Village.query.filter_by(name="Dhunche").one().latitude, 28.1)
+
+        r = self.client.post(f"/api/admin/villages/{vid}", json={**self.GOOD, "name": "Dhunche Bazaar"})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(db.session.get(Village, vid).name, "Dhunche Bazaar")
+
+        self.assertEqual(self.client.post(f"/api/admin/villages/{vid}/delete").status_code, 200)
+        self.assertIsNone(db.session.get(Village, vid))
+
+    def test_validation(self):
+        self.as_admin()
+        r = self.client.post("/api/admin/villages", json={"name": "A", "district": "", "latitude": "abc", "longitude": "10"})
+        self.assertEqual(r.status_code, 422)
+        self.assertEqual(set(r.get_json()["errors"]), {"name", "district", "latitude", "longitude"})
+        swapped = self.client.post("/api/admin/villages", json={**self.GOOD, "latitude": "85.3", "longitude": "28.1"})
+        self.assertEqual(swapped.status_code, 422)
+
+    def test_duplicate_village_rejected(self):
+        self.as_admin()
+        dup = self.client.post("/api/admin/villages", json={**self.GOOD, "name": "rasuwa"})
+        self.assertEqual(dup.status_code, 422)
+        self.assertIn("already exists", dup.get_json()["errors"]["name"])
+
+    def test_cannot_delete_village_in_use(self):
+        self.register()  # Ram signs up in village 1
+        self.as_admin()
+        r = self.client.post("/api/admin/villages/1/delete")
+        self.assertEqual(r.status_code, 409)
+        self.assertIsNotNone(db.session.get(Village, 1))
+
+    def test_new_village_appears_on_register_page_list(self):
+        self.as_admin()
+        self.client.post("/api/admin/villages", json=self.GOOD)
+        names = [v["name"] for v in self.client.get("/api/villages").get_json()["villages"]]
+        self.assertIn("Dhunche", names)
 
 
 if __name__ == "__main__":

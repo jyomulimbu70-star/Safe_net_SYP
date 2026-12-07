@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Report - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+    <div class="card" id="report-card"></div>
+    <div class="card section-gap">
+      <h3>Relief assistance</h3>
+      <div id="assistance-list"></div>
+      <div id="assistance-admin" class="hidden">
+        <h4>Record assistance</h4>
+        <form id="assistance-form" novalidate>
+          <label for="a-type">What was sent or arranged?</label>
+          <input type="text" id="a-type" name="assistance_type" list="a-suggestions" maxlength="30">
+          <datalist id="a-suggestions">
+            <option value="Food packs"></option>
+            <option value="Shelter materials"></option>
+            <option value="Medical team"></option>
+            <option value="Clean drinking water"></option>
+            <option value="Search and rescue"></option>
+            <option value="Transport"></option>
+          </datalist>
+          <div class="error" data-error-for="assistance_type"></div>
+          <label for="a-status">Progress</label>
+          <select id="a-status" name="status"></select>
+          <div class="error" data-error-for="status"></div>
+          <label for="a-notes">Notes (optional)</label>
+          <textarea id="a-notes" name="notes" maxlength="1000"></textarea>
+          <div class="error" data-error-for="notes"></div>
+          <button type="submit" class="btn">Add</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/report.js"></script>
+</body>
+</html>

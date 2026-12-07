@@ -11,14 +11,64 @@
   <nav id="nav"></nav>
   <main>
     <div id="flash"></div>
-    <div class="card">
-      <h2 id="title">Dashboard</h2>
-      <p id="welcome"></p>
-      <div id="actions"></div>
+    <p id="chart-warning" class="banner hidden">Charts need an internet connection to load Chart.js.</p>
+
+    <div id="admin-view" class="hidden">
+      <h2>Admin dashboard</h2>
+      <div class="toolbar">
+        <button type="button" class="btn" id="check-all">Check weather for all villages</button>
+        <a class="btn btn-light" href="reports.html">View reports</a>
+        <a class="btn btn-light" href="alerts.html">Send an alert</a>
+        <a class="btn btn-light" href="admin-villages.html">Manage villages</a>
+      </div>
+      <div class="stat-grid" id="stats"></div>
+      <div id="active-alerts"></div>
+      <div class="grid-2">
+        <div class="card"><h3>Reports by need</h3><div class="chart-box"><canvas id="chart-need"></canvas></div></div>
+        <div class="card"><h3>Village flood risk</h3><div class="chart-box"><canvas id="chart-risk"></canvas></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Reports in the last 14 days</h3><div class="chart-box"><canvas id="chart-days"></canvas></div></div>
+        <div class="card"><h3>Reports by urgency</h3><div class="chart-box"><canvas id="chart-urgency"></canvas></div></div>
+      </div>
+      <div class="card">
+        <h3>Rainfall history</h3>
+        <label for="rain-village">Village</label>
+        <select id="rain-village"></select>
+        <p class="muted" id="rain-note"></p>
+        <div class="chart-box"><canvas id="chart-rain"></canvas></div>
+      </div>
+      <div class="card section-gap">
+        <h3>Villages needing attention</h3>
+        <div class="table-wrap" id="at-risk"></div>
+      </div>
+      <div class="card section-gap">
+        <h3>Latest reports</h3>
+        <div class="table-wrap" id="recent-admin"></div>
+      </div>
+    </div>
+
+    <div id="reporter-view" class="hidden">
+      <h2 id="welcome"></h2>
+      <div class="toolbar">
+        <a class="btn" href="report-form.html">New relief report</a>
+        <a class="btn btn-light" href="map.html">Risk map</a>
+        <a class="btn btn-light" href="chat.html">Ask the chatbot</a>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>My village</h3><div id="my-village"></div></div>
+        <div class="card"><h3>My reports</h3><div id="my-counts"></div></div>
+      </div>
+      <div id="my-alerts"></div>
+      <div class="card section-gap">
+        <h3>My latest reports</h3>
+        <div class="table-wrap" id="recent-mine"></div>
+      </div>
     </div>
   </main>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
   <script src="js/pages/dashboard.js"></script>
 </body>
 </html>

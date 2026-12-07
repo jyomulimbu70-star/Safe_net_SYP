@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Manage villages - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+
+    <div class="toolbar">
+      <button type="button" class="btn" id="check-all">Check weather for all villages</button>
+      <a class="btn btn-light" href="map.html">View risk map</a>
+    </div>
+
+    <div class="card">
+      <h2 id="form-title">Add a village</h2>
+      <form id="village-form" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="name">Village name</label>
+            <input type="text" id="name" name="name" required>
+            <div class="error" data-error-for="name"></div>
+          </div>
+          <div>
+            <label for="district">District</label>
+            <input type="text" id="district" name="district" required>
+            <div class="error" data-error-for="district"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="latitude">Latitude</label>
+            <input type="number" id="latitude" name="latitude" step="any" placeholder="e.g. 28.1333" required>
+            <div class="error" data-error-for="latitude"></div>
+          </div>
+          <div>
+            <label for="longitude">Longitude</label>
+            <input type="number" id="longitude" name="longitude" step="any" placeholder="e.g. 85.3667" required>
+            <div class="error" data-error-for="longitude"></div>
+          </div>
+        </div>
+        <p class="muted">Tip: in Google Maps, right-click the village and click the two numbers shown. The first is latitude, the second is longitude.</p>
+        <button type="submit" class="btn" id="save-btn">Add village</button>
+        <button type="button" class="btn hidden" id="cancel-btn">Cancel</button>
+      </form>
+    </div>
+
+    <div class="card section-gap">
+      <h2>Villages</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Village</th><th>District</th><th>Latitude</th><th>Longitude</th><th>Risk</th><th>Last checked</th><th>Actions</th></tr></thead>
+          <tbody id="villages-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/admin-villages.js"></script>
+</body>
+</html>

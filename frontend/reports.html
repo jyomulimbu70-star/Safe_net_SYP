@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Reports - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+    <div class="card">
+      <div class="toolbar">
+        <h2 id="reports-title">Relief reports</h2>
+        <a class="btn" href="report-form.html">New report</a>
+      </div>
+      <form id="filters" class="filters" novalidate>
+        <div><label for="f-q">Search</label><input type="text" id="f-q" name="q" placeholder="Words, name or village"></div>
+        <div><label for="f-status">Status</label><select id="f-status" name="status"></select></div>
+        <div><label for="f-need">Need</label><select id="f-need" name="need_type"></select></div>
+        <div><label for="f-urgency">Urgency</label><select id="f-urgency" name="urgency"></select></div>
+        <div id="village-filter" class="hidden"><label for="f-village">Village</label><select id="f-village" name="village_id"></select></div>
+        <div><label for="f-sort">Sort by</label>
+          <select id="f-sort" name="sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="urgent">Most urgent first</option>
+          </select></div>
+        <div><button type="submit" class="btn btn-small">Search</button>
+             <button type="button" class="btn btn-small btn-light" id="f-reset">Reset</button></div>
+      </form>
+      <p class="muted" id="count"></p>
+      <div class="table-wrap" id="report-table"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/reports.js"></script>
+</body>
+</html>

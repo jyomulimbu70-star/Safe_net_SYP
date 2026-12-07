@@ -11,6 +11,13 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     OPENWEATHER_API_KEY = os.environ.get("OPENWEATHER_API_KEY", "")
     RESET_TOKEN_MINUTES = 30
+
+    # Flood-risk thresholds (millimetres of rain). These are illustrative starting values:
+    # ask your supervisor / the Department of Hydrology and Meteorology for real local ones.
+    RISK_MEDIUM_MM_24H = 30   # rain expected in the next 24 hours
+    RISK_HIGH_MM_24H = 60
+    RISK_MEDIUM_MM_1H = 8     # rain falling right now (per hour)
+    RISK_HIGH_MM_1H = 20
     MAX_CONTENT_LENGTH = 1024 * 1024  # reject request bodies over 1 MB
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Fundraising - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+    <div class="banner">TEST MODE: donations are recorded for demonstration only. No real money is charged.</div>
+    <div class="card hidden" id="campaign-form-card">
+      <h2>Start a campaign</h2>
+      <form id="campaign-form" novalidate>
+        <label for="c-title">Title</label>
+        <input type="text" id="c-title" name="title" maxlength="150">
+        <div class="error" data-error-for="title"></div>
+        <label for="c-village">Village (optional)</label>
+        <select id="c-village" name="village_id"></select>
+        <div class="error" data-error-for="village_id"></div>
+        <label for="c-goal">Goal (NPR)</label>
+        <input type="number" id="c-goal" name="goal_amount" min="100" step="any">
+        <div class="error" data-error-for="goal_amount"></div>
+        <label for="c-desc">Description</label>
+        <textarea id="c-desc" name="description" maxlength="2000"></textarea>
+        <div class="error" data-error-for="description"></div>
+        <button type="submit" class="btn">Create campaign</button>
+      </form>
+    </div>
+    <div class="card section-gap">
+      <h2>Relief campaigns</h2>
+      <div id="campaign-list"></div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/campaigns.js"></script>
+</body>
+</html>

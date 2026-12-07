@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Campaign - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+    <div class="banner">TEST MODE: donations are recorded for demonstration only. No real money is charged.</div>
+    <div class="card" id="campaign-card"></div>
+    <div class="card section-gap hidden" id="donate-card">
+      <h3>Donate (test)</h3>
+      <form id="donate-form" novalidate>
+        <label for="d-amount">Amount (NPR)</label>
+        <input type="number" id="d-amount" name="amount" step="any">
+        <div class="error" data-error-for="amount"></div>
+        <button type="submit" class="btn">Donate in test mode</button>
+      </form>
+    </div>
+    <div class="card section-gap">
+      <h3>Recent donations</h3>
+      <div id="donation-list"></div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/campaign.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Chatbot - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+    <div class="card">
+      <div class="toolbar">
+        <h2>Flood-safety assistant</h2>
+        <button type="button" class="btn btn-small btn-light" id="clear-chat">Clear chat</button>
+      </div>
+      <p class="muted">A simple helper for flood safety and using SafeNet. It is not an emergency service: in danger call 100 (police) or 102 (ambulance).</p>
+      <div class="chat-box" id="chat-box" aria-live="polite"></div>
+      <form class="chat-form" id="chat-form" novalidate>
+        <input type="text" id="chat-input" name="message" maxlength="500" placeholder="Ask a question..." autocomplete="off" aria-label="Your message">
+        <button type="submit" class="btn">Send</button>
+      </form>
+      <div class="chips" id="chips"></div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/chat.js"></script>
+</body>
+</html>

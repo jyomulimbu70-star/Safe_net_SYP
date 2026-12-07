@@ -1,4 +1,5 @@
 """Small helpers for reading and checking JSON request bodies."""
+import math
 import re
 
 from email_validator import validate_email, EmailNotValidError
@@ -22,6 +23,17 @@ def to_int(value):
         return int(value)
     except (TypeError, ValueError):
         return None
+
+
+def to_float(value):
+    """A finite number from a JSON number or numeric string, otherwise None."""
+    if isinstance(value, bool):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
 
 
 def clean_email(value):

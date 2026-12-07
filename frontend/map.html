@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Risk map - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+    <div class="card">
+      <h2>Village flood-risk map</h2>
+      <div class="legend">
+        <span><i class="dot-low"></i>Low <b id="n-low">0</b></span>
+        <span><i class="dot-medium"></i>Medium <b id="n-medium">0</b></span>
+        <span><i class="dot-high"></i>High <b id="n-high">0</b></span>
+      </div>
+      <div id="map"></div>
+      <p class="muted">Click a circle for details. Map tiles are provided by OpenStreetMap contributors.</p>
+    </div>
+    <div class="card section-gap">
+      <h3>All villages</h3>
+      <div class="table-wrap" id="village-table"></div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/pages/map.js"></script>
+</body>
+</html>

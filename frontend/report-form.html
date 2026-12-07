@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Relief report - SafeNet Nepal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <div id="flash"></div>
+    <div class="card">
+      <h2 id="form-title">New relief report</h2>
+      <form id="report-form" novalidate>
+        <label for="village_id">Village</label>
+        <select id="village_id" name="village_id"></select>
+        <div class="error" data-error-for="village_id"></div>
+        <label for="need_type">What is needed?</label>
+        <select id="need_type" name="need_type"></select>
+        <div class="error" data-error-for="need_type"></div>
+        <label for="urgency">How urgent is it?</label>
+        <select id="urgency" name="urgency"></select>
+        <div class="error" data-error-for="urgency"></div>
+        <label for="description">Describe the situation</label>
+        <textarea id="description" name="description" maxlength="2000" placeholder="How many people, what happened, where exactly, any injuries..."></textarea>
+        <div class="error" data-error-for="description"></div>
+        <button type="submit" class="btn" id="save-btn">Submit report</button>
+        <a class="btn btn-light" href="reports.html">Cancel</a>
+      </form>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/report-form.js"></script>
+</body>
+</html>
