@@ -61,7 +61,7 @@ python seed.py                  # creates ALL tables, the first admin and sample
 python seed_demo.py             # OPTIONAL: sample reports, rainfall, alert, campaign so charts are not empty
 python run.py                   # open http://127.0.0.1:5000
 ```
-Default admin: `admin@safenet.np` / `Admin1234` (change the password after first login).
+Default admin: `admin@safenet.np` / `Admin1234`.
 Demo reporter (only after `seed_demo.py`): `demo@safenet.np` / `Demo1234`.
 
 ### Weather
